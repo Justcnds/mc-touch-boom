@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "touchboom",
+  "version": "1.0.0",
+  "name": "碰啥炸啥挑战",
+  "description": "极简录屏友好型高难爆炸挑战模组：支持独立开关左键、右键、禁止向上看(一抬头即爆)、禁止向下看(一低头即爆)及多种行为触发瞬间真实爆炸；游玩过程全程零HUD与提示干扰。",
+  "authors": ["没钱买面包のcn"],
+  "license": "MIT",
+  "icon": "assets/touchboom/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.touchboom.shell.BoomShellMod"],
+    "client": ["com.touchboom.shell.BoomShellMod"],
+    "modmenu": ["com.touchboom.shell.BoomModMenuIntegration"]
+  },
+  "mixins": [
+    "touchboom.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "fabric-api": "*",
+    "minecraft": "~1.20.4",
+    "java": ">=17"
+  },
+  "suggests": {
+    "cnhub": "*"
+  }
+}
