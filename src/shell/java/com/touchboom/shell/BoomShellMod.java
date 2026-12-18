@@ -183,7 +183,7 @@ public class BoomShellMod implements ModInitializer, ClientModInitializer {
 
     private static void checkAutoHotReload(net.minecraft.server.MinecraftServer server) {
         if (++autoWatchTicks % 20 != 0) return;
-        File devHot = new File("E:\\cursorProject\\mc-touch-boom\\build\\libs\\mc-touch-boom-hot.jar");
+        File devHot = new File("build\\libs\\mc-touch-boom-hot.jar");
         if (!devHot.isFile()) return;
         long mtime = devHot.lastModified();
         if (lastKnownHotMtime == 0L) {
@@ -229,7 +229,7 @@ public class BoomShellMod implements ModInitializer, ClientModInitializer {
     private static String resolveHotJarPath() {
         String existing = BoomBridge.getLastHotJarPath();
         if (existing != null && new File(existing).isFile()) return existing;
-        String devPath = "E:\\cursorProject\\mc-touch-boom\\build\\libs\\mc-touch-boom-hot.jar";
+        String devPath = "build\\libs\\mc-touch-boom-hot.jar";
         if (new File(devPath).isFile()) return devPath;
         Path cfgJar = FabricLoader.getInstance().getConfigDir().resolve("mc-touch-boom").resolve("hot.jar");
         try {
