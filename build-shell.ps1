@@ -1,11 +1,11 @@
-﻿$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Stop"
 
 $ProjectDir = $PSScriptRoot
 $JdkBin = "C:\Program Files\Java\jdk-17.0.1\bin"
 $Javac = Join-Path $JdkBin "javac.exe"
 $JarTool = Join-Path $JdkBin "jar.exe"
 
-$McRoot = "D:\mc\PCL全版本\.minecraft"
+$McRoot = $(if($env:MC_DIR){$env:MC_DIR}else{"$env:APPDATA\.minecraft"})
 $McInstance = Join-Path $McRoot "versions\1.20.4-Fabric_0.17.2 拍摄建筑服务器"
 $McIntermediary = Join-Path $McInstance ".fabric\remappedJars\minecraft-1.20.4-0.17.2\client-intermediary.jar"
 $ProcessedMods = Join-Path $McInstance ".fabric\processedMods"
@@ -13,7 +13,7 @@ $ModsDir = Join-Path $McInstance "mods"
 $LibRoot = Join-Path $McRoot "libraries"
 $FabricApiJars = Get-ChildItem -Path $ProcessedMods -Filter "fabric-*.jar" | Select-Object -ExpandProperty FullName
 $ModMenuJar = Get-ChildItem -LiteralPath $ModsDir -File | Where-Object { $_.Name -like "*modmenu*.jar" } | Select-Object -First 1 -ExpandProperty FullName
-$CnHubJar = "E:\cursorProject\mc-cn-hub\build\libs\mc-cn-hub-shell.jar"
+$CnHubJar = "$PSScriptRoot\..\mc-cn-hub\build\libs\mc-cn-hub-shell.jar"
 $MixinJar = Join-Path $LibRoot "net\fabricmc\sponge-mixin\0.16.3+mixin.0.8.7\sponge-mixin-0.16.3+mixin.0.8.7.jar"
 
 $CompileJars = @(

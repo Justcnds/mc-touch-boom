@@ -1,11 +1,11 @@
-﻿$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Stop"
 
 $ProjectDir = $PSScriptRoot
 $JdkBin = "C:\Program Files\Java\jdk-17.0.1\bin"
 $Javac = Join-Path $JdkBin "javac.exe"
 $JarTool = Join-Path $JdkBin "jar.exe"
 
-$McRoot = "D:\mc\PCL全版本\.minecraft"
+$McRoot = $(if($env:MC_DIR){$env:MC_DIR}else{"$env:APPDATA\.minecraft"})
 $McInstance = Join-Path $McRoot "versions\1.20.4-Fabric_0.17.2 拍摄建筑服务器"
 $McIntermediary = Join-Path $McInstance ".fabric\remappedJars\minecraft-1.20.4-0.17.2\client-intermediary.jar"
 $ProcessedMods = Join-Path $McInstance ".fabric\processedMods"
@@ -13,7 +13,7 @@ $LibRoot = Join-Path $McRoot "libraries"
 $FabricApiJars = Get-ChildItem -Path $ProcessedMods -Filter "fabric-*.jar" | Select-Object -ExpandProperty FullName
 
 $ShellJar = Join-Path $ProjectDir "build\libs\mc-touch-boom-shell.jar"
-$CnHubJar = "E:\cursorProject\mc-cn-hub\build\libs\mc-cn-hub-shell.jar"
+$CnHubJar = "$PSScriptRoot\..\mc-cn-hub\build\libs\mc-cn-hub-shell.jar"
 if (-not (Test-Path -LiteralPath $ShellJar)) {
     throw "Missing shell JAR ($ShellJar). Run build-shell.ps1 first!"
 }
